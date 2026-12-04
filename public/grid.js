@@ -21,6 +21,7 @@ const LABELS = {
   netherlands: 'Netherlands',
   norway: 'Norway',
   pumped: 'Pumped',
+  battery: 'Battery',
 }
 
 const HELP = {
@@ -43,7 +44,7 @@ const HELP = {
   netherlands: '<p>There is one link between Great Britain and the Netherlands:</p><p>BritNed is a 1<abbr>GW</abbr> link between the Isle of Grain in England and Maasvlakte in the Netherlands. It entered service in 2011.</p>',
   norway: '<p>There is one link between Great Britain and Norway:</p><p>NSL (the North Sea Link) is a 1.4<abbr>GW</abbr> link between Blyth in England and Kvilldal in Norway. It entered service in 2021.</p>',
   pumped: '<p>Pumped hydroelectric storage systems use electricity when it is comparatively cheap to pump water from a lower reservoir into a higher reservoir. When electricity is comparatively expensive the water is released, driving turbines to produce power.</p><p>Negative values mean water is being pumped, while positive values mean power is being generated.</p>',
-  battery: '<p>Battery storage systems use electricity when it is comparatively cheap to charge a group of batteries. When electricity is comparatively expensive the batteries are discharged.</p><p>Several battery storage systems are in operation in Great Britain, but full reporting is not yet available: reports include discharging but not charging. As this would lead to double counting, with power being reported both when originally generated and when discharged from battery storage systems, battery storage data is not yet shown on this site.</p>'
+  battery: '<p>Battery storage systems use electricity when it is comparatively cheap to charge a group of batteries. When electricity is comparatively expensive the batteries are discharged.</p><p>Negative values mean batteries are being charged, while positive values mean batteries are being discharged.</p><p>Figures are based on the power battery storage systems expect to use or supply, rather than metered values, and exclude smaller systems that do not participate in the balancing mechanism.</p>'
 }
 
 const KEY_MARGIN = 8

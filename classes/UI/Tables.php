@@ -62,10 +62,6 @@ class Tables {
    */
   private static function rows(Sources $sources, array $kindsOrSources): void {
     foreach ($kindsOrSources as $kindOrSource) {
-      if ($kindOrSource === Source::Battery) {
-        continue;
-      }
-
       echo '                <tr><td class="';
       echo $kindOrSource->value;
       echo '"></td><td>';

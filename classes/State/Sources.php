@@ -40,7 +40,7 @@ class Sources {
     $this->netherlands = $map['britned'];
     $this->norway      = $map['nsl'];
     $this->pumped      = $map['pumped'];
-    $this->battery     = 0;
+    $this->battery     = $map['battery'];
   }
 
   /**
