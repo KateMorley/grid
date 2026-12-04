@@ -78,7 +78,9 @@ This API, developed by Elexon, reports power generation connected to the nationa
 
 Data is available in JSON format at 30-minute or 5-minute granularity.
 
-PHP classes: [Generation](classes/Data/Generation.php), [Pricing](classes/Data/Pricing.php)
+Generation data by fuel type includes battery discharging but not charging, so battery storage data is instead calculated from the physical notifications of individual balancing mechanism units. Physical notifications state the power each unit expects to generate or consume, rather than metered values. Battery storage systems are identified using the registered fuel type in Elexon’s [BMU fuel type spreadsheet](https://www.elexon.co.uk/documents/data/operational-data/bmu-fuel-type/), which is updated every few weeks; units registered since then are identified by having “BESS” or “battery” in their names.
+
+PHP classes: [Generation](classes/Data/Generation.php), [Battery](classes/Data/Battery.php), [Pricing](classes/Data/Pricing.php)
 
 ### [National Energy System Operator Data Portal](https://www.neso.energy/data-portal)
 
@@ -98,6 +100,4 @@ PHP class: [Emissions](classes/Data/Emissions.php)
 
 ## Future plans
 
-Battery storage data isn’t yet shown. The Elexon Insights Solution only reports on discharging of battery storage systems. Without charging being reported, this would lead to double-counting of generation.
-
-I’m not currently planning any other major changes. I believe it’s better for a project like this to have a limited scope and a concise interface serving the general public than to attempt to offer specialised analysis for energy industry experts.
+I’m not currently planning any major changes. I believe it’s better for a project like this to have a limited scope and a concise interface serving the general public than to attempt to offer specialised analysis for energy industry experts.

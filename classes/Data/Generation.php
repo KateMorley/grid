@@ -87,6 +87,11 @@ class Generation {
         throw new DataException('Invalid item');
       }
 
+      // battery data comes from physical notifications instead
+      if (($item['fuelType'] ?? null) === 'BESS') {
+        continue;
+      }
+
       $time = self::getTime($item);
 
       if (!isset($data[$time])) {
@@ -95,6 +100,19 @@ class Generation {
       }
 
       $data[$time][self::getColumn($item)] = self::getGeneration($item);
+    }
+
+    if (count($data) > 0) {
+      $times = array_map(
+        fn ($time) => strtotime(trim($time, '"') . ' UTC'),
+        array_keys($data)
+      );
+
+      foreach (Battery::get(min($times), max($times)) as $time => $value) {
+        if (isset($data[$time])) {
+          $data[$time][self::COLUMNS['BESS']] = $value;
+        }
+      }
     }
 
     $database->updateGeneration($data);

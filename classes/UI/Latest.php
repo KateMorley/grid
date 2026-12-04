@@ -61,19 +61,15 @@ class Latest {
       echo $source->value;
       echo '">';
 
-      if ($source === Source::Battery) {
-        echo '<svg></svg></td><td>Battery <span data-help="battery"></span></td><td>—</td><td>—';
-      } else {
-        $sparklines->output($source);
-        echo '</td><td>';
-        echo $source->describe();
-        echo ' <span data-help="';
-        echo $source->value;
-        echo '"></span></td><td>';
-        echo Value::formatPower($source->get($sources));
-        echo '</td><td>';
-        echo Value::formatPercentage($source->get($sources) / $sources->sum());
-      }
+      $sparklines->output($source);
+      echo '</td><td>';
+      echo $source->describe();
+      echo ' <span data-help="';
+      echo $source->value;
+      echo '"></span></td><td>';
+      echo Value::formatPower($source->get($sources));
+      echo '</td><td>';
+      echo Value::formatPercentage($source->get($sources) / $sources->sum());
 
       echo "</td></tr>\n";
     }

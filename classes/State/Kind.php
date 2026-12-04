@@ -70,7 +70,8 @@ enum Kind: string {
         Source::Ireland,
         Source::Netherlands,
         Source::Norway,
-        Source::Pumped
+        Source::Pumped,
+        Source::Battery
       ],
       self::Interconnectors => [
         Source::Belgium,
